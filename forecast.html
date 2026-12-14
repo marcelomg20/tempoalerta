@@ -11,8 +11,8 @@
         #forecast { display: flex !important; flex-direction: column !important; gap: 16px !important; background: transparent !important; }
         .dia-bloco { background: #ebc52f !important; border-radius: 16px !important; padding: 14px !important; box-shadow: 0 4px 15px rgba(0,0,0,0.2) !important; } 
         .dia-titulo { font-weight: 800 !important; color: #0a2a5e !important; text-transform: uppercase !important; margin-bottom: 10px !important; font-size: 14px !important; }
-        .horarios-linha { display: flex !important; flex-direction: row !important; gap: 8px !important; justify-content: space-between !important; }
-        .horario-item { flex: 1 !important; background: #ffffff !important; border: 1px solid #cbd5e1 !important; box-shadow: 0 6px 14px rgba(0,0,0,0.18), 0 2px 4px rgba(0,0,0,0.12) !important; border-radius: 12px !important; padding: 10px 4px !important; text-align: center !important; color: #111 !important; }
+        .horarios-linha { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; gap: 8px !important; justify-content: space-between !important; }
+        .horario-item { flex: 1 1 30% !important; background: #ffffff !important; border: 1px solid #cbd5e1 !important; box-shadow: 0 6px 14px rgba(0,0,0,0.18), 0 2px 4px rgba(0,0,0,0.12) !important; border-radius: 12px !important; padding: 10px 4px !important; text-align: center !important; color: #111 !important; }
         .horario-item img { width: 56px !important; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.45)) !important; }
         .btn-voltar { display: block !important; text-align: center !important; background: #0a2a5e !important; color: white !important; padding: 12px !important; border-radius: 12px !important; text-decoration: none !important; margin-bottom: 15px !important; font-weight: bold !important; }
     </style>
@@ -22,6 +22,6 @@
         <a href="index.html" class="btn-voltar"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
         <div id="forecast"></div>
     </div>
-    <script src="SRC/JAVASCRIPT/forecast.js?v=10"></script>
+    <script src="SRC/JAVASCRIPT/forecast.js?v=14"></script>
 </body>
 </html>
