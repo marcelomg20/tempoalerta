@@ -24,7 +24,7 @@ function displayForecast(forecastList) {
         const day = date.toLocaleDateString('pt-BR', { weekday: 'long' });
         const hour = date.getHours();
 
-        if ([6, 12, 18].includes(hour)) {
+       if ([6, 9, 12, 15, 18, 21].includes(hour)) {
             if (!daysForecast[day]) {
                 daysForecast[day] = [];
             }
