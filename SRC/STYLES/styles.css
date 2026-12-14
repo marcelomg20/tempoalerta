@@ -131,3 +131,41 @@ body {
         margin: 0;
     }
 }
+/* ===== TRAVA DESCRIÇÃO LONGA ===== */
+#temp {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    width: 100% !important;
+}
+
+#left {
+    flex: 1 1 50% !important;
+    min-width: 0 !important;
+    max-width: 50% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+}
+
+#right {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+}
+
+#temp_description {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    line-height: 1.1 !important;
+    max-width: 100% !important;
+    text-align: left !important;
+}
+
+#temp_value {
+    white-space: nowrap !important;
+}
