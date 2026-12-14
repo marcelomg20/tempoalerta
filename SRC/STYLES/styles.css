@@ -164,3 +164,20 @@ body {
     font-size: 14px !important;
     letter-spacing: 0.5px !important;
 }
+/* trovoada pisca */
+#temp_img[src*="11d"], #temp_img[src*="11n"] {
+    animation: piscar 1.2s infinite !important;
+}
+@keyframes piscar {
+    0%, 100% { filter: brightness(1) drop-shadow(0 0 10px rgba(255,255,255,0.9)); }
+    50% { filter: brightness(1.6) drop-shadow(0 0 22px rgba(255,255,0,0.9)); }
+}
+
+/* chuva cai */
+#temp_img[src*="10d"], #temp_img[src*="09d"] {
+    animation: cair 1.5s ease-in-out infinite !important;
+}
+@keyframes cair {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+}
