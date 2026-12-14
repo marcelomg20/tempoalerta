@@ -45,46 +45,56 @@ body {
     width: 40px; height: 3px; background: #28a745; border-radius: 10px;
 }
 
-/* ===== TEMPERATURA - O BLOCO PRINCIPAL ===== */
+/* ===== TEMPERATURA - 2 BLOCOS INVISÍVEIS ===== */
 #temp {
     display: flex;
-    justify-content: space-around;
-    align-items: flex-end !important; /* ALINHA TUDO EMBAIXO */
+    justify-content: space-between;
+    align-items: center;
     width: 100%;
-    padding: 10px 0 4px 0;
+    padding: 10px 12px 4px 12px;
+    gap: 10px;
 }
 #left {
+    flex: 1 1 50%;
+    min-width: 0;
+    max-width: 50%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: center;
+    text-align: center;
 }
 #right {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-end;
-    gap: 4px;
-    padding-bottom: 4px !important; /* sobe só um pouquinho pra ficar na linha do NUBLADO */
-    margin-top: 16px !important;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
 }
-
 
 #temp_img {
     width: 130px; height: 90px; object-fit: contain;
-    filter: drop-shadow(0 0 10px rgba(255,255,255,0.95)) drop-shadow(0 0 22px rgba(255,220,100,0.6));
 }
 #temp_value {
     font-size: 38px; font-weight: 800; color: #ffffff;
     line-height: 1; margin: 1; text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    white-space: nowrap;
 }
 #temp_value sup { font-size: 18px; font-weight: 600; opacity: 0.9; }
 
 #temp_description {
-    margin-top: 6px; font-size: 16px; font-weight: 700;
-    color: #ffffff; text-transform: uppercase; letter-spacing: 1px;
+    margin-top: 6px; font-size: 14px; font-weight: 700;
+    color: #ffffff; text-transform: uppercase; letter-spacing: 0.5px;
+    white-space: normal; word-break: break-word; overflow-wrap: break-word;
+    line-height: 1.15; max-width: 100%; padding: 0 8px; text-align: center;
 }
 
+#additional-info {
+    display: flex; flex-direction: column; align-items: center;
+}
 #additional-info p { 
   display: flex; 
   align-items: center; 
@@ -114,7 +124,7 @@ body {
 #satellite-frame { width: 100%; height: 280px; border-radius: 12px; overflow: hidden; background: #000; z-index: 1; }
 .leaflet-control-attribution { display: none; }
 
-/* ===== CORREÇÃO ESPAÇO EM CELULARES - COLA NO FINAL ===== */
+/* ===== CORREÇÃO ESPAÇO EM CELULARES ===== */
 @media (max-width: 600px) {
     body {
         padding: 0;
@@ -131,82 +141,50 @@ body {
         margin: 0;
     }
 }
-/* ===== TRAVA FINAL - APAGA OS 2 ANTERIORES E COLA SÓ ESSE ===== */
-#temp {
-    padding: 10px 12px 4px 12px !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-}
 
-#left {
-    flex: 1 1 50% !important;
-    min-width: 0 !important;
-    max-width: 50% !important;
-    align-items: center !important;
-    text-align: center !important;
-}
-
-#right {
-    flex: 1 !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-}
-
-#temp_description {
-    white-space: normal !important;
-    word-break: break-word !important;
-    overflow-wrap: break-word !important;
-    line-height: 1.15 !important;
-    max-width: 100% !important;
-    padding: 0 8px !important;
-    text-align: center !important;
-    font-size: 14px !important;
-    letter-spacing: 0.5px !important;
-}
 /* ===== ANIMAÇÃO POR SITUAÇÃO - ÍCONES ORIGINAIS DA API ===== */
 #temp_img {
-    animation: flutuar 3s ease-in-out infinite !important;
+    animation: flutuar 3s ease-in-out infinite;
 }
 @keyframes flutuar {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-5px); }
 }
 
-/* 1. CÉU LIMPO / POUCAS NUVENS - 01d,01n,02d,02n - pisca sombra amarela */
+/* 1. CÉU LIMPO / POUCAS NUVENS - 01,02 - amarelo leve pra não apagar os raios */
 #temp_img[src*="01d"], #temp_img[src*="01n"],
 #temp_img[src*="02d"], #temp_img[src*="02n"] {
-    animation: pisca-amarelo 2s ease-in-out infinite !important;
+    animation: pisca-amarelo 2s ease-in-out infinite;
 }
 @keyframes pisca-amarelo {
-    0%, 100% { filter: drop-shadow(0 0 8px rgba(255,220,100,0.6)) drop-shadow(0 0 18px rgba(255,220,100,0.3)); transform: scale(1); }
-    50% { filter: drop-shadow(0 0 14px rgba(255,220,100,1)) drop-shadow(0 0 28px rgba(255,220,100,0.7)); transform: scale(1.04); }
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(255,220,100,0.4)); transform: scale(1); }
+    50% { filter: drop-shadow(0 0 8px rgba(255,220,100,0.8)); transform: scale(1.02); }
 }
 
-/* 2. NUVENS DISPERSAS / NUBLADO / NÉVOA - 03,04,50 - sombra cinza */
+/* 2. NUVENS DISPERSAS / NUBLADO / NÉVOA - 03,04,50 - cinza */
 #temp_img[src*="03d"], #temp_img[src*="03n"],
 #temp_img[src*="04d"], #temp_img[src*="04n"],
 #temp_img[src*="50d"], #temp_img[src*="50n"] {
-    animation: pisca-cinza 3s ease-in-out infinite !important;
+    animation: pisca-cinza 3s ease-in-out infinite;
 }
 @keyframes pisca-cinza {
     0%, 100% { filter: drop-shadow(0 0 6px rgba(180,190,200,0.4)) drop-shadow(0 4px 8px rgba(0,0,0,0.3)); }
     50% { filter: drop-shadow(0 0 12px rgba(200,210,220,0.8)) drop-shadow(0 4px 12px rgba(0,0,0,0.4)); }
 }
 
-/* 3. CHUVA FRACA / CHUVA FORTE - 09,10 - azul claro + caindo */
+/* 3. CHUVA FRACA / CHUVA FORTE - 09,10 - azul claro */
 #temp_img[src*="09d"], #temp_img[src*="09n"],
 #temp_img[src*="10d"], #temp_img[src*="10n"] {
-    animation: chuva-azul 1.6s ease-in-out infinite !important;
+    animation: chuva-azul 1.6s ease-in-out infinite;
 }
 @keyframes chuva-azul {
     0%, 100% { filter: drop-shadow(0 0 8px rgba(100,180,255,0.5)); transform: translateY(0); }
     50% { filter: drop-shadow(0 0 16px rgba(100,180,255,1)) drop-shadow(0 0 24px rgba(100,180,255,0.6)); transform: translateY(4px); }
 }
 
-/* 4. TROVOADA - 11d,11n - preto com flashes */
+/* 4. TROVOADA - 11 - preto com flashes */
 #temp_img[src*="11d"], #temp_img[src*="11n"] {
-    animation: raio-preto 1.1s infinite !important;
+    animation: raio-preto 1.1s infinite;
 }
 @keyframes raio-preto {
     0%, 100% { filter: drop-shadow(0 0 6px rgba(0,0,0,0.7)) brightness(1); }
@@ -216,13 +194,13 @@ body {
     40%, 100% { filter: drop-shadow(0 0 6px rgba(0,0,0,0.7)) brightness(1); }
 }
 
-/* Neve - 13d,13n - branco gelado, pra não ficar sem */
+/* Neve - 13 - branco gelado */
 #temp_img[src*="13d"], #temp_img[src*="13n"] {
-    animation: pisca-cinza 2.5s ease-in-out infinite !important;
+    animation: pisca-cinza 2.5s ease-in-out infinite;
 }
 
 /* Mesma animação nos cards de Próximos dias */
 .horario-item img[src*="01d"], .horario-item img[src*="02d"] { animation: pisca-amarelo 2s infinite; }
+.horario-item img[src*="03d"], .horario-item img[src*="04d"], .horario-item img[src*="50d"] { animation: pisca-cinza 3s infinite; }
 .horario-item img[src*="09d"], .horario-item img[src*="10d"] { animation: chuva-azul 1.6s infinite; }
 .horario-item img[src*="11d"] { animation: raio-preto 1.1s infinite; }
-
