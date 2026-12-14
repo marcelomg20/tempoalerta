@@ -131,60 +131,36 @@ body {
         margin: 0;
     }
 }
-/* ===== TRAVA DESCRIÇÃO LONGA ===== */
+/* ===== TRAVA FINAL - APAGA OS 2 ANTERIORES E COLA SÓ ESSE ===== */
 #temp {
-    display: flex !important;
+    padding: 10px 12px 4px 12px !important;
     justify-content: space-between !important;
-    align-items: flex-start !important;
-    gap: 10px !important;
-    width: 100% !important;
+    align-items: center !important;
 }
 
 #left {
     flex: 1 1 50% !important;
     min-width: 0 !important;
     max-width: 50% !important;
-    display: flex !important;
-    flex-direction: column !important;
     align-items: center !important;
     text-align: center !important;
 }
 
 #right {
     flex: 1 !important;
-    display: flex !important;
-    flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
     text-align: center !important;
-    white-space: nowrap !important;
-}
-
-#temp {
-    align-items: center !important;
-}
-
-#additional-info {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
 }
 
 #temp_description {
     white-space: normal !important;
     word-break: break-word !important;
     overflow-wrap: break-word !important;
-    line-height: 1.1 !important;
+    line-height: 1.15 !important;
     max-width: 100% !important;
-    text-align: left !important;
-}
-
-#temp_value {
-    white-space: nowrap !important;
-}
-
-#temp_description {
-    padding: 0 6px !important;
+    padding: 0 8px !important;
     text-align: center !important;
-    font-size: 15px !important;
+    font-size: 14px !important;
+    letter-spacing: 0.5px !important;
 }
