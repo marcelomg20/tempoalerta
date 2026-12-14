@@ -151,10 +151,23 @@ body {
 }
 
 #right {
-    flex: 0 0 auto !important;
-    min-width: 0 !important;
-    text-align: right !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
     white-space: nowrap !important;
+}
+
+#temp {
+    align-items: center !important;
+}
+
+#additional-info {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
 }
 
 #temp_description {
