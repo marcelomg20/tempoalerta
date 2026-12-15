@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="SRC/STYLES/styles.css?v=43">
+    <link rel="stylesheet" href="SRC/STYLES/styles.css?v=44">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <title>Próximos dias</title>
     <style>
@@ -57,6 +57,19 @@
             0%, 100% { filter: brightness(1); }
             10% { filter: brightness(1.5); }
             20% { filter: brightness(1); }
+        }
+        /* Forecast em coluna - barra em cima, conteúdo embaixo */
+        body {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+        }
+        .barra-rs {
+            flex-shrink: 0 !important;
+            width: 100% !important;
+        }
+        #container2 {
+            width: 100% !important;
         }
     </style>
 </head>
