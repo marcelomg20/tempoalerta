@@ -1,7 +1,16 @@
 let cityMarker = null;
 
 document.addEventListener("DOMContentLoaded", async () => {
-    await loadWeatherData("Porto Alegre");
+    // 1. Se a pessoa já buscou uma cidade antes, respeita ela
+    const cidadeSalva = localStorage.getItem('selectedCity');
+    if (cidadeSalva) {
+        await loadWeatherData(cidadeSalva);
+        return;
+    }
+
+    // 2. Senão, tenta usar a localização do aparelho
+    // Se negar ou não tiver GPS, cai pra Porto Alegre
+    usarLocalizacao();
 });
 
 document.querySelector('#search').addEventListener('submit', async (event) => {
@@ -14,6 +23,59 @@ document.querySelector('#search').addEventListener('submit', async (event) => {
     await loadWeatherData(cityName);
     localStorage.setItem('selectedCity', cityName);
 });
+
+// ===== LOCALIZAÇÃO DO APARELHO =====
+function usarLocalizacao() {
+    if (!navigator.geolocation) {
+        loadWeatherData("Porto Alegre");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+            await loadWeatherDataByCoords(pos.coords.latitude, pos.coords.longitude);
+        },
+        () => {
+            // Negou / erro / sem GPS -> padrão
+            loadWeatherData("Porto Alegre");
+        },
+        {
+            enableHighAccuracy: true,
+            timeout: 8000,
+            maximumAge: 600000 // reusa a posição por 10min
+        }
+    );
+}
+
+// Busca por lat/lon - mesma lógica do loadWeatherData, só muda a URL
+async function loadWeatherDataByCoords(lat, lon) {
+    const api = '3afeb284954c8955c926203ff7f0cc99';
+    const apiUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${api}&units=metric&lang=pt_br`;
+    const apiUrlForecast = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${api}&units=metric&lang=pt_br`;
+
+    const results = await fetch(apiUrl);
+    const json = await results.json();
+
+    if (json.cod === 200) {
+        showInfo({
+            city: json.name,
+            country: json.sys.country,
+            temp: json.main.temp,
+            description: json.weather[0].description,
+            tempIcon: json.weather[0].icon,
+            windSpeed: json.wind.speed,
+            humidity: json.main.humidity,
+        });
+
+        updateMapPosition(json.coord.lat, json.coord.lon);
+
+        const forecastResults = await fetch(apiUrlForecast);
+        const forecastJson = await forecastResults.json();
+        showCurrentDayForecast(forecastJson);
+    } else {
+        loadWeatherData("Porto Alegre");
+    }
+}
 
 async function loadWeatherData(cityName) {
     const api = '3afeb284954c8955c926203ff7f0cc99';
