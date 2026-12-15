@@ -3,21 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="SRC/STYLES/styles.css?v=10">
+    <link rel="stylesheet" href="SRC/STYLES/styles.css?v=38">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <title>Próximos dias</title>
     <style>
         #container2 { max-width: 550px !important; margin: 20px auto !important; padding: 15px !important; }
         #forecast { display: flex !important; flex-direction: column !important; gap: 16px !important; background: transparent !important; }
-        .dia-bloco { background: #ebc52f !important; border-radius: 16px !important; padding: 14px !important; box-shadow: 0 4px 15px rgba(0,0,0,0.2) !important; } 
-        .dia-titulo { font-weight: 800 !important; color: #0a2a5e !important; text-transform: uppercase !important; margin-bottom: 10px !important; font-size: 14px !important; }
+        /* AMARELO TRANSPARENTE - só um fundinho, não chapado */
+        .dia-bloco { background: rgba(235, 197, 47, 0.15) !important; border: 1px solid rgba(235, 197, 47, 0.45) !important; border-radius: 16px !important; padding: 14px !important; box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important; } 
+        .dia-titulo { font-weight: 800 !important; color: #051c5c !important; text-transform: uppercase !important; margin-bottom: 10px !important; font-size: 14px !important; }
        .horarios-linha { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
-       .horario-item { flex: none !important; background: #ffffff !important; border: 1px solid #cbd5e1 !important; box-shadow: 0 6px 14px rgba(0,0,0,0.18), 0 2px 4px rgba(0,0,0,0.12) !important; border-radius: 12px !important; padding: 10px 4px !important; text-align: center !important; color: #111 !important; }
+       .horario-item { flex: none !important; background: #ffffff !important; border: 1px solid #e2e8f0 !important; box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important; border-radius: 12px !important; padding: 10px 4px !important; text-align: center !important; color: #111 !important; }
         .horario-item img { width: 56px !important; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.45)) !important; }
-        .btn-voltar { display: block !important; text-align: center !important; background: #0a2a5e !important; color: white !important; padding: 12px !important; border-radius: 12px !important; text-decoration: none !important; margin-bottom: 15px !important; font-weight: bold !important; }
+        .btn-voltar { display: block !important; text-align: center !important; background: #051c5c !important; color: white !important; padding: 12px !important; border-radius: 12px !important; text-decoration: none !important; margin-bottom: 15px !important; font-weight: bold !important; }
     </style>
 </head>
-<body style="background: #0a214e;">
+<body style="background: #eff2F5;">
     <div id="container2">
         <a href="index.html" class="btn-voltar"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
         <div id="forecast"></div>
