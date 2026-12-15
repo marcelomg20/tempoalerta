@@ -3,10 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="SRC/STYLES/styles.css?v=40">
+    <link rel="stylesheet" href="SRC/STYLES/styles.css?v=41">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <title>Próximos dias</title>
     <style>
+        
+           /* Barra RS no topo - verde, amarelo, vermelho */
+        .barra-rs {
+            display: flex !important;
+            height: 6px !important;
+            width: 100% !important;
+            overflow: hidden !important;
+        }
+        .barra-rs span { flex: 1 !important; display: block !important; }
+        .barra-rs .verde { background: #009739 !important; }
+        .barra-rs .amarelo { background: #FEDD00 !important; }
+        .barra-rs .vermelho { background: #D52B1E !important; }
         #container2 { max-width: 550px !important; margin: 20px auto !important; padding: 15px !important; }
         #forecast { display: flex !important; flex-direction: column !important; gap: 16px !important; background: transparent !important; }
         /* depois - sem container */
@@ -19,6 +31,7 @@
     </style>
 </head>
 <body style="background: #eff2F5;">
+    <div class="barra-rs"><span class="verde"></span><span class="amarelo"></span><span class="vermelho"></span></div>
     <div id="container2">
         <a href="index.html" class="btn-voltar"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
         <div id="forecast"></div>
