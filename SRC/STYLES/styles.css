@@ -81,6 +81,7 @@ body {
     font-size: 48px; font-weight: 800; color: #051c5c;
     line-height: 1; margin: 0; text-shadow: none;
     white-space: nowrap;
+    margin-top: 10px; /* desce só a temperatura */
 }
 #temp_value sup { font-size: 18px; font-weight: 600; opacity: 0.8; color: #051c5c; }
 
