@@ -249,3 +249,18 @@ body {
     color: #64748b !important;
     margin-top: 2px !important;
 }
+
+/* Botões com texto centralizado e ícone fixo na esquerda */
+.forecast-link, .inpe-link, .alert-link {
+    position: relative !important;
+    justify-content: center !important;
+    text-align: center !important;
+}
+
+.forecast-link i, .inpe-link i, .alert-link i {
+    position: absolute !important;
+    left: 16px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+}
