@@ -225,3 +225,23 @@ body {
     color: #051c5c;
     opacity: 1;
 }
+
+/* ===== CONTRASTE FORÇADO - não depende do container pai ===== */
+#temp_value {
+    color: #051c5c !important;
+    text-shadow: none !important;
+}
+#temp_value sup {
+    color: #051c5c !important;
+    opacity: 0.8 !important;
+}
+#temp_description {
+    color: #051c5c !important;
+}
+#additional-info p {
+    color: #334155 !important;
+}
+#additional-info i {
+    color: #051c5c !important;
+    opacity: 1 !important;
+}
