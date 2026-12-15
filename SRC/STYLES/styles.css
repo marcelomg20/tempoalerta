@@ -78,7 +78,7 @@ body {
     width: 130px; height: 90px; object-fit: contain;
 }
 #temp_value {
-    font-size: 38px; font-weight: 800; color: #051c5c;
+    font-size: 48px; font-weight: 800; color: #051c5c;
     line-height: 1; margin: 0; text-shadow: none;
     white-space: nowrap;
 }
