@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="SRC/STYLES/styles.css?v=44">
+    <link rel="stylesheet" href="SRC/STYLES/styles.css?v=46">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <title>Próximos dias</title>
     <style>
@@ -11,7 +11,7 @@
            /* Barra RS no topo - verde, amarelo, vermelho */
         .barra-rs {
             display: flex !important;
-            height: 6px !important;
+            height: 10px !important;
             width: 100% !important;
             overflow: hidden !important;
         }
@@ -24,39 +24,40 @@
         /* depois - sem container */
         .dia-bloco { background: transparent !important; border: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 4px 0 14px 0 !important; } 
         .dia-titulo { font-weight: 800 !important; color: #051c5c !important; text-transform: uppercase !important; margin-bottom: 10px !important; font-size: 14px !important; }
-       .horarios-linha { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
-       .horario-item { flex: none !important; background: #ffffff !important; border: 1px solid #e2e8f0 !important; box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important; border-radius: 12px !important; padding: 10px 4px !important; text-align: center !important; color: #111 !important; }
+        .horarios-linha { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
+        .horario-item { flex: none !important; background: #ffffff !important; border: 1px solid #e2e8f0 !important; box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important; border-radius: 12px !important; padding: 10px 4px !important; text-align: center !important; color: #111 !important; }
         .horario-item img { width: 56px !important; height: 56px !important; object-fit: contain !important; }
-        .btn-voltar { display: block !important; text-align: center !important; background: #051c5c !important; color: white !important; padding: 12px !important; border-radius: 12px !important; text-decoration: none !important; margin-bottom: 15px !important; font-weight: bold !important; }
-    /* Animação leve só pros cards - não vira bolinha */
+        .btn-voltar { display: inline-flex !important; align-items: center !important; gap: 8px !important; width: auto !important; background: #051c5c !important; color: white !important; padding: 8px 16px !important; border-radius: 10px !important; text-decoration: none !important; margin-bottom: 15px !important; font-size: 14px !important; font-weight: 600 !important; }
+            /* Animação mais evidente nos cards - sem virar bolinha */
         .horario-item img[src*="01"], .horario-item img[src*="02"] {
-            animation: forecast-sol 2s ease-in-out infinite !important;
+            animation: forecast-sol 1.6s ease-in-out infinite !important;
         }
         @keyframes forecast-sol {
-            0%, 100% { filter: drop-shadow(0 0 2px rgba(255,220,100,0.5)); transform: scale(1); }
-            50% { filter: drop-shadow(0 0 6px rgba(255,220,100,0.9)); transform: scale(1.04); }
+            0%, 100% { filter: drop-shadow(0 0 4px rgba(255,220,100,0.7)) drop-shadow(0 0 8px rgba(255,200,0,0.4)); transform: scale(1) rotate(0deg); }
+            50% { filter: drop-shadow(0 0 10px rgba(255,220,100,1)) drop-shadow(0 0 16px rgba(255,200,0,0.8)); transform: scale(1.08) rotate(3deg); }
         }
         .horario-item img[src*="03"], .horario-item img[src*="04"], .horario-item img[src*="50"] {
-            animation: forecast-nuvem 3s ease-in-out infinite !important;
+            animation: forecast-nuvem 2.2s ease-in-out infinite !important;
         }
         @keyframes forecast-nuvem {
-            0%, 100% { transform: translateX(-2px); }
-            50% { transform: translateX(2px); }
+            0%, 100% { filter: drop-shadow(0 0 3px rgba(180,190,200,0.5)); transform: translateX(-5px) scale(1); }
+            50% { filter: drop-shadow(0 0 8px rgba(200,210,220,0.9)); transform: translateX(5px) scale(1.05); }
         }
         .horario-item img[src*="09"], .horario-item img[src*="10"] {
-            animation: forecast-chuva 1.4s ease-in-out infinite !important;
+            animation: forecast-chuva 1s ease-in-out infinite !important;
         }
         @keyframes forecast-chuva {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(2px); }
+            0%, 100% { filter: drop-shadow(0 0 3px rgba(100,180,255,0.6)); transform: translateY(0) scale(1); }
+            50% { filter: drop-shadow(0 0 10px rgba(100,180,255,1)); transform: translateY(4px) scale(1.05); }
         }
         .horario-item img[src*="11"] {
-            animation: forecast-raio 1.1s infinite !important;
+            animation: forecast-raio 0.9s infinite !important;
         }
         @keyframes forecast-raio {
-            0%, 100% { filter: brightness(1); }
-            10% { filter: brightness(1.5); }
-            20% { filter: brightness(1); }
+            0%, 100% { filter: brightness(1) drop-shadow(0 0 3px rgba(0,0,0,0.5)); }
+            10% { filter: brightness(1.8) drop-shadow(0 0 12px rgba(255,255,0,1)); }
+            20% { filter: brightness(1) drop-shadow(0 0 3px rgba(0,0,0,0.5)); }
+            30% { filter: brightness(1.5) drop-shadow(0 0 8px rgba(255,255,255,1)); }
         }
         /* Forecast em coluna - barra em cima, conteúdo embaixo */
         body {
