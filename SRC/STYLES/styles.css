@@ -207,3 +207,8 @@ body {
 .horario-item img[src*="10d"], .horario-item img[src*="10n"] { animation: chuva-azul-forte 1.2s infinite; }
 
 .horario-item img[src*="11d"], .horario-item img[src*="11n"] { animation: raio-preto 1.1s infinite; }
+
+/* Alinhar umidade/vento com o NUBLADO */
+#additional-info {
+    margin-top: 10px;
+}
