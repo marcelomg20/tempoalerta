@@ -120,6 +120,7 @@ function showInfo(json) {
     document.querySelector('#temp_img').setAttribute('src', `https://openweathermap.org/img/wn/${json.tempIcon}@2x.png`);
     document.querySelector('#humidity').innerHTML = `${json.humidity}%`;
     document.querySelector('#wind').innerHTML = `${(json.windSpeed * 3.6).toFixed(1)} km/h`;
+    mostrarLua();
 }
 
 function showCurrentDayForecast(forecastJson) {
@@ -141,4 +142,34 @@ function showCurrentDayForecast(forecastJson) {
             forecastContainer.appendChild(forecastItem);
         }
     });
+}
+// ===== FASE DA LUA - calculada pela data, sem API =====
+function faseDaLua(data = new Date()) {
+    const ref = new Date(2000, 0, 6, 18, 14).getTime();
+    const dias = (data.getTime() - ref) / 86400000;
+    const ciclo = 29.53058867;
+    const idade = ((dias % ciclo) + ciclo) % ciclo;
+    const ilum = idade < 14.76
+        ? Math.round(idade / 14.76 * 100)
+        : Math.round((29.53 - idade) / 14.76 * 100);
+
+    if (idade < 1.5) return { nome: "Lua Nova", icone: "🌑", ilum: 0 };
+    if (idade < 7.4) return { nome: "Lua Crescente", icone: "🌒", ilum };
+    if (idade < 8.9) return { nome: "Quarto Crescente", icone: "🌓", ilum: 50 };
+    if (idade < 14.8) return { nome: "Lua Gibosa Crescente", icone: "🌔", ilum };
+    if (idade < 16.3) return { nome: "Lua Cheia", icone: "🌕", ilum: 100 };
+    if (idade < 22.1) return { nome: "Lua Gibosa Minguante", icone: "🌖", ilum };
+    if (idade < 23.6) return { nome: "Quarto Minguante", icone: "🌗", ilum: 50 };
+    return { nome: "Lua Minguante", icone: "🌘", ilum };
+}
+
+function mostrarLua() {
+    const lua = faseDaLua(new Date());
+    const icon = document.querySelector('#moon_icon');
+    const nome = document.querySelector('#moon_name');
+    const ilum = document.querySelector('#moon_illum');
+    if (!icon || !nome || !ilum) return;
+    icon.innerHTML = lua.icone;
+    nome.innerHTML = lua.nome;
+    ilum.innerHTML = `${lua.ilum}% iluminada`;
 }
