@@ -281,15 +281,20 @@ body {
 #moon {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 6px;
+    justify-content: flex-start;
+    gap: 4px;
     margin-top: 6px;
-    font-size: 13px;
+    font-size: 12px;
     color: #051c5c;
     font-weight: 500;
+    white-space: nowrap;
 }
 
 #moon_icon {
-    font-size: 16px;
+    font-size: 14px;
     line-height: 1;
+}
+
+#moon_name {
+    white-space: nowrap;
 }
