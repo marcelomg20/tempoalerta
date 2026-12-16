@@ -171,5 +171,5 @@ function mostrarLua() {
     if (!icon || !nome || !ilum) return;
     icon.innerHTML = lua.icone;
     nome.innerHTML = lua.nome;
-    ilum.innerHTML = `${lua.ilum}% iluminada`;
+    
 }
