@@ -1,15 +1,8 @@
 let cityMarker = null;
 
 document.addEventListener("DOMContentLoaded", async () => {
-    // 1. Se a pessoa já buscou uma cidade antes, respeita ela
-    const cidadeSalva = localStorage.getItem('selectedCity');
-    if (cidadeSalva) {
-        await loadWeatherData(cidadeSalva);
-        return;
-    }
-
-    // 2. Senão, tenta usar a localização do aparelho
-    // Se negar ou não tiver GPS, cai pra Porto Alegre
+    // depois - sempre localização / Porto Alegre ao atualizar
+    localStorage.removeItem('selectedCity'); // limpa a cidade antiga salva
     usarLocalizacao();
 });
 
@@ -21,7 +14,6 @@ document.querySelector('#search').addEventListener('submit', async (event) => {
         return;
     }
     await loadWeatherData(cityName);
-    localStorage.setItem('selectedCity', cityName);
 });
 
 // ===== LOCALIZAÇÃO DO APARELHO =====
