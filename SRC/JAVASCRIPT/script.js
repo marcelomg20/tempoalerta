@@ -155,11 +155,11 @@ function faseDaLua(data = new Date()) {
 
     if (idade < 1.5) return { nome: "Lua Nova", icone: "🌑", ilum: 0 };
     if (idade < 7.4) return { nome: "Lua Crescente", icone: "🌒", ilum };
-    if (idade < 8.9) return { nome: "Quarto Crescente", icone: "🌓", ilum: 50 };
-    if (idade < 14.8) return { nome: "Lua Gibosa Crescente", icone: "🌔", ilum };
+    if (idade < 8.9) return { nome: "Lua Crescente", icone: "🌓", ilum: 50 };
+    if (idade < 14.8) return { nome: "Lua Crescente", icone: "🌔", ilum };
     if (idade < 16.3) return { nome: "Lua Cheia", icone: "🌕", ilum: 100 };
-    if (idade < 22.1) return { nome: "Lua Gibosa Minguante", icone: "🌖", ilum };
-    if (idade < 23.6) return { nome: "Quarto Minguante", icone: "🌗", ilum: 50 };
+    if (idade < 22.1) return { nome: "Lua Minguante", icone: "🌖", ilum };
+    if (idade < 23.6) return { nome: "Lua Minguante", icone: "🌗", ilum: 50 };
     return { nome: "Lua Minguante", icone: "🌘", ilum };
 }
 
