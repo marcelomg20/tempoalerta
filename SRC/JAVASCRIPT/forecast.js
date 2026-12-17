@@ -1,12 +1,32 @@
 document.addEventListener('DOMContentLoaded', async () => {
     const apiKey = '3afeb284954c8955c926203ff7f0cc99';
-    const cityName = localStorage.getItem('selectedCity') || 'Porto Alegre';
-    const apiUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${encodeURI(cityName)}&appid=${apiKey}&units=metric&lang=pt_br`;
+
+    const params = new URLSearchParams(window.location.search);
+    const lat = params.get('lat');
+    const lon = params.get('lon');
+    const cityParam = params.get('city');
+
+    let apiUrl;
+    let cityName = cityParam || 'Porto Alegre';
+
+    if (lat && lon) {
+        // veio do index: cidade pesquisada ou GPS
+        apiUrl = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric&lang=pt_br`;
+    } else {
+        // entrou direto no forecast.html
+        apiUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${encodeURI(cityName)}&appid=${apiKey}&units=metric&lang=pt_br`;
+    }
 
     const results = await fetch(apiUrl);
     const json = await results.json();
 
     if (json.cod === '200') {
+        // se tiver título na página, mostra a cidade certa
+        const titulo = document.querySelector('#title, h1');
+        if (titulo && json.city && json.city.name) {
+            titulo.textContent = json.city.name;
+        }
+
         displayForecast(json.list);
     } else {
         document.querySelector('#forecast').innerHTML = `<p>Não foi possível carregar os dados para ${cityName}.</p>`;
@@ -39,7 +59,6 @@ function displayForecast(forecastList) {
             month: '2-digit'
         });
 
-        // CRIA O BLOCO DO DIA COM AS CLASSES NOVAS
         const dayContainer = document.createElement('div');
         dayContainer.classList.add('dia-bloco');
 
