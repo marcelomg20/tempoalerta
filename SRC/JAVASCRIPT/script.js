@@ -57,6 +57,8 @@ async function loadWeatherDataByCoords(lat, lon) {
             tempIcon: json.weather[0].icon,
             windSpeed: json.wind.speed,
             humidity: json.main.humidity,
+            lat: json.coord.lat,
+            lon: json.coord.lon,
         });
 
         updateMapPosition(json.coord.lat, json.coord.lon);
@@ -86,6 +88,8 @@ async function loadWeatherData(cityName) {
             tempIcon: json.weather[0].icon,
             windSpeed: json.wind.speed,
             humidity: json.main.humidity,
+            lat: json.coord.lat,
+            lon: json.coord.lon,
         });
 
         updateMapPosition(json.coord.lat, json.coord.lon);
@@ -121,6 +125,12 @@ function showInfo(json) {
     document.querySelector('#humidity').innerHTML = `${json.humidity}%`;
     document.querySelector('#wind').innerHTML = `${(json.windSpeed * 3.6).toFixed(1)} km/h`;
     mostrarLua();
+
+    // Próximos dias abre na mesma cidade que está na tela
+    const link = document.querySelector('.forecast-link');
+    if (link && json.lat != null && json.lon != null) {
+        link.href = `forecast.html?lat=${json.lat}&lon=${json.lon}&city=${encodeURIComponent(json.city)}`;
+    }
 }
 
 function showCurrentDayForecast(forecastJson) {
@@ -143,33 +153,30 @@ function showCurrentDayForecast(forecastJson) {
         }
     });
 }
+
 // ===== FASE DA LUA - calculada pela data, sem API =====
 function faseDaLua(data = new Date()) {
-    const ref = new Date(2000, 0, 6, 18, 14).getTime();
+    // Lua Nova de referência: 16/12/2026 21:52 BRT = 17/12/2026 00:52 UTC
+    const ref = Date.UTC(2026, 11, 17, 0, 52);
     const dias = (data.getTime() - ref) / 86400000;
     const ciclo = 29.53058867;
     const idade = ((dias % ciclo) + ciclo) % ciclo;
-    const ilum = idade < 14.76
-        ? Math.round(idade / 14.76 * 100)
-        : Math.round((29.53 - idade) / 14.76 * 100);
 
-    if (idade < 1.5) return { nome: "Lua Nova", icone: "🌑", ilum: 0 };
-    if (idade < 7.4) return { nome: "Lua Crescente", icone: "🌒", ilum };
-    if (idade < 8.9) return { nome: "Lua Crescente", icone: "🌓", ilum: 50 };
-    if (idade < 14.8) return { nome: "Lua Crescente", icone: "🌔", ilum };
-    if (idade < 16.3) return { nome: "Lua Cheia", icone: "🌕", ilum: 100 };
-    if (idade < 22.1) return { nome: "Lua Minguante", icone: "🌖", ilum };
-    if (idade < 23.6) return { nome: "Lua Minguante", icone: "🌗", ilum: 50 };
-    return { nome: "Lua Minguante", icone: "🌘", ilum };
+    if (idade < 1.5 || idade >= 28.0) return { nome: "Lua Nova", icone: "🌑" };
+    if (idade < 7.4) return { nome: "Lua Crescente", icone: "🌒" };
+    if (idade < 8.9) return { nome: "Lua Crescente", icone: "🌓" };
+    if (idade < 13.5) return { nome: "Lua Crescente", icone: "🌔" };
+    if (idade < 16.0) return { nome: "Lua Cheia", icone: "🌕" };
+    if (idade < 22.1) return { nome: "Lua Minguante", icone: "🌖" };
+    if (idade < 23.6) return { nome: "Lua Minguante", icone: "🌗" };
+    return { nome: "Lua Minguante", icone: "🌘" };
 }
 
 function mostrarLua() {
     const lua = faseDaLua(new Date());
     const icon = document.querySelector('#moon_icon');
     const nome = document.querySelector('#moon_name');
-    const ilum = document.querySelector('#moon_illum');
-    if (!icon || !nome || !ilum) return;
+    if (!icon || !nome) return;
     icon.innerHTML = lua.icone;
     nome.innerHTML = lua.nome;
-    
 }
