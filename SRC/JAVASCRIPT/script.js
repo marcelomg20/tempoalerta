@@ -182,7 +182,7 @@ function mostrarLua() {
 }
 // ===== ALERTAS DE TEMPESTADE - WeatherAPI =====
 async function buscarAlertas(lat, lon, city) {
-    const key = 'COLOCA_TUA_CHAVE_WEATHERAPI_AQUI';
+    const key = '45451c4d14b742629b9135444261812';
     if (!lat || !lon || key.includes('COLOCA_TUA')) return;
 
     try {
