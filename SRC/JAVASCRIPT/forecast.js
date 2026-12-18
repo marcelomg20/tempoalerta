@@ -10,10 +10,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     let cityName = cityParam || 'Porto Alegre';
 
     if (lat && lon) {
-        // veio do index: cidade pesquisada ou GPS
         apiUrl = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric&lang=pt_br`;
     } else {
-        // entrou direto no forecast.html
         apiUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${encodeURI(cityName)}&appid=${apiKey}&units=metric&lang=pt_br`;
     }
 
@@ -21,19 +19,77 @@ document.addEventListener('DOMContentLoaded', async () => {
     const json = await results.json();
 
     if (json.cod === '200') {
-        // se tiver título na página, mostra a cidade certa
         const titulo = document.querySelector('#title, h1');
         if (titulo && json.city && json.city.name) {
             titulo.textContent = json.city.name;
         }
 
-        displayForecast(json.list);
+        const alertLat = lat || json.city.coord.lat;
+        const alertLon = lon || json.city.coord.lon;
+        const alertas = await buscarAlertasForecast(alertLat, alertLon);
+
+        displayForecast(json.list, alertas);
     } else {
         document.querySelector('#forecast').innerHTML = `<p>Não foi possível carregar os dados para ${cityName}.</p>`;
     }
 });
 
-function displayForecast(forecastList) {
+// ===== ALERTAS - WeatherAPI =====
+async function buscarAlertasForecast(lat, lon) {
+    const key = '45451c4d14b742629b9135444261812';
+    try {
+        const r = await fetch(`https://api.weatherapi.com/v1/alerts.json?key=${key}&q=${lat},${lon}&lang=pt`);
+        const json = await r.json();
+        return json.alerts?.alert || [];
+    } catch (e) {
+        return [];
+    }
+}
+
+async function traduzirTexto(texto) {
+    if (!texto) return '';
+    try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pt&dt=t&q=${encodeURIComponent(texto)}`;
+        const r = await fetch(url);
+        const json = await r.json();
+        return json[0].map(parte => parte[0]).join('');
+    } catch (e) {
+        return texto;
+    }
+}
+
+async function abrirAlerta(alerta) {
+    const titulo = await traduzirTexto(alerta.headline);
+    const descricao = await traduzirTexto(alerta.desc || '');
+
+    Swal.fire({
+        icon: 'warning',
+        title: '⚠️ Alerta meteorológico',
+        html: `<div style="text-align:left; font-size:14px; max-height:320px; overflow-y:auto; padding-right:6px;">
+            <b>${titulo}</b><br><br>
+            ${descricao.replace(/\n/g, '<br>')}
+        </div>`,
+        confirmButtonText: 'Entendi',
+        confirmButtonColor: '#051c5c'
+    });
+}
+
+function dataChave(data) {
+    const ano = data.getFullYear();
+    const mes = String(data.getMonth() + 1).padStart(2, '0');
+    const dia = String(data.getDate()).padStart(2, '0');
+    return `${ano}-${mes}-${dia}`;
+}
+
+function alertasDoDia(alertas, chave) {
+    return alertas.filter((a) => {
+        const inicio = (a.effective || '').slice(0, 10);
+        const fim = (a.expires || a.effective || '').slice(0, 10);
+        return inicio && chave >= inicio && chave <= fim;
+    });
+}
+
+function displayForecast(forecastList, alertas = []) {
     const forecastContainer = document.querySelector('#forecast');
     forecastContainer.innerHTML = '';
 
@@ -65,6 +121,18 @@ function displayForecast(forecastList) {
         const dayTitle = document.createElement('div');
         dayTitle.classList.add('dia-titulo');
         dayTitle.textContent = `${day.toUpperCase()} - ${formattedDate}`;
+
+        // ⚠️ se tiver alerta nesse dia
+        const alertasDia = alertasDoDia(alertas, dataChave(firstItemDate));
+        if (alertasDia.length > 0) {
+            const simbolo = document.createElement('span');
+            simbolo.textContent = ' ⚠️';
+            simbolo.title = alertasDia[0].headline;
+            simbolo.style.cursor = 'pointer';
+            simbolo.addEventListener('click', () => abrirAlerta(alertasDia[0]));
+            dayTitle.appendChild(simbolo);
+        }
+
         dayContainer.appendChild(dayTitle);
 
         const itemsContainer = document.createElement('div');
