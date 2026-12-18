@@ -329,17 +329,25 @@ inputCidade.addEventListener('input', () => {
             const r = await fetch(url);
             const json = await r.json();
 
-            // só cidades/localidades, sem repetir a mesma
+                        // só cidades/localidades, sem repetir a mesma
             const vistas = new Set();
-            let cidades = (json.features || [])
+            const semRepetir = (lista) => lista.filter(f => {
+                if (!f.properties.name) return false;
+                const chave = `${f.properties.name}|${f.properties.state || ''}|${f.properties.countrycode || ''}`.toLowerCase();
+                if (vistas.has(chave)) return false;
+                vistas.add(chave);
+                return true;
+            });
+
+            let cidades = semRepetir((json.features || [])
                 .filter(f => f.properties.osm_key === 'place' &&
-                    ['city', 'town', 'village', 'municipality'].includes(f.properties.osm_value))
-                .filter(f => {
-                    const chave = `${f.properties.name}|${f.properties.state || ''}|${f.properties.countrycode || ''}`.toLowerCase();
-                    if (vistas.has(chave)) return false;
-                    vistas.add(chave);
-                    return true;
-                });
+                    ['city', 'town', 'village', 'municipality'].includes(f.properties.osm_value)));
+
+            // se o filtro jogou tudo fora, mostra o que veio
+            if (!cidades.length) {
+                vistas.clear();
+                cidades = semRepetir(json.features || []);
+            }
 
             // Brasil primeiro
             cidades.sort((a, b) =>
