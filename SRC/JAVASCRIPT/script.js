@@ -211,14 +211,14 @@ async function buscarAlertas(lat, lon, city) {
         sessionStorage.setItem(trava, '1');
 
         const titulo = await traduzirTexto(a.headline);
-        const descricao = await traduzirTexto(a.desc ? a.desc.slice(0, 500) : '');
+                const descricao = await traduzirTexto(a.desc || '');
 
         Swal.fire({
             icon: 'warning',
             title: '⚠️ Alerta meteorológico',
-            html: `<div style="text-align:left; font-size:14px;">
+            html: `<div style="text-align:left; font-size:14px; max-height:320px; overflow-y:auto; padding-right:6px;">
                 <b>${titulo}</b><br><br>
-                ${descricao}
+                ${descricao.replace(/\n/g, '<br>')}
                 ${alertas.length > 1 ? `<br><br><i>+ ${alertas.length - 1} outro(s) alerta(s) para esta região.</i>` : ''}
             </div>`,
             confirmButtonText: 'Entendi',
