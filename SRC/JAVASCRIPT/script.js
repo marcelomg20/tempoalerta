@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 document.querySelector('#search').addEventListener('submit', async (event) => {
     event.preventDefault();
+    document.querySelector('#sugestoes')?.classList.remove('show');
     const cityName = document.querySelector('#city_name').value;
     if (!cityName) {
         Swal.fire({ text: "Você precisa digitar uma cidade!", icon: "warning" });
@@ -324,10 +325,26 @@ inputCidade.addEventListener('input', () => {
     // espera parar de digitar pra não chamar a API a cada letra
     timerSugestao = setTimeout(async () => {
         try {
-            const api = '3afeb284954c8955c926203ff7f0cc99';
-            const url = `https://api.openweathermap.org/geo/1.0/direct?q=${encodeURIComponent(texto)}&limit=5&appid=${api}`;
+            const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(texto)}&limit=10&`;
             const r = await fetch(url);
-            const cidades = await r.json();
+            const json = await r.json();
+
+            // só cidades/localidades, sem repetir a mesma
+            const vistas = new Set();
+            let cidades = (json.features || [])
+                .filter(f => f.properties.osm_key === 'place' &&
+                    ['city', 'town', 'village', 'municipality'].includes(f.properties.osm_value))
+                .filter(f => {
+                    const chave = `${f.properties.name}|${f.properties.state || ''}|${f.properties.countrycode || ''}`.toLowerCase();
+                    if (vistas.has(chave)) return false;
+                    vistas.add(chave);
+                    return true;
+                });
+
+            // Brasil primeiro
+            cidades.sort((a, b) =>
+                (b.properties.countrycode === 'BR') - (a.properties.countrycode === 'BR'));
+            cidades = cidades.slice(0, 5);
 
             if (!cidades.length) {
                 caixaSugestoes.classList.remove('show');
@@ -335,15 +352,16 @@ inputCidade.addEventListener('input', () => {
             }
 
             caixaSugestoes.innerHTML = '';
-            cidades.forEach((c) => {
-                const nome = c.local_names?.pt || c.name;
+            cidades.forEach((f) => {
+                const p = f.properties;
+                const [lon, lat] = f.geometry.coordinates;
                 const item = document.createElement('div');
                 item.className = 'sugestao-item';
-                item.innerHTML = `📍 ${nome} <small>${c.state ? c.state + ', ' : ''}${c.country}</small>`;
+                item.innerHTML = `📍 ${p.name} <small>${p.state ? p.state + ', ' : ''}${p.countrycode || ''}</small>`;
                 item.addEventListener('click', async () => {
-                    inputCidade.value = nome;
+                    inputCidade.value = p.name;
                     caixaSugestoes.classList.remove('show');
-                    await loadWeatherDataByCoords(c.lat, c.lon);
+                    await loadWeatherDataByCoords(lat, lon);
                 });
                 caixaSugestoes.appendChild(item);
             });
