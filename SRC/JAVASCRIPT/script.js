@@ -181,30 +181,50 @@ function mostrarLua() {
     icon.innerHTML = lua.icone;
     nome.innerHTML = lua.nome;
 }
+// ===== TRADUÇÃO DO ALERTA =====
+async function traduzirTexto(texto) {
+    if (!texto) return '';
+    try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pt&dt=t&q=${encodeURIComponent(texto)}`;
+        const r = await fetch(url);
+        const json = await r.json();
+        return json[0].map(parte => parte[0]).join('');
+    } catch (e) {
+        return texto; // se a tradução falhar, mostra o original
+    }
+}
+
 // ===== ALERTAS DE TEMPESTADE - WeatherAPI =====
 async function buscarAlertas(lat, lon, city) {
     const key = '45451c4d14b742629b9135444261812';
     try {
-        const r = await fetch(`https://api.weatherapi.com/v1/alerts.json?key=${key}&q=${lat},${lon}`);
+        const r = await fetch(`https://api.weatherapi.com/v1/alerts.json?key=${key}&q=${lat},${lon}&lang=pt`);
         const json = await r.json();
         const alertas = json.alerts?.alert || [];
 
-        alert('Teste alerta: ' + city + ' - ' + alertas.length + ' alerta(s)');
-
         if (alertas.length === 0) return;
+
         const a = alertas[0];
+
+        const trava = 'alerta_' + city + '_' + a.headline;
+        if (sessionStorage.getItem(trava)) return;
+        sessionStorage.setItem(trava, '1');
+
+        const titulo = await traduzirTexto(a.headline);
+        const descricao = await traduzirTexto(a.desc ? a.desc.slice(0, 500) : '');
 
         Swal.fire({
             icon: 'warning',
             title: '⚠️ Alerta meteorológico',
             html: `<div style="text-align:left; font-size:14px;">
-                <b>${a.headline}</b><br><br>
-                ${a.desc ? a.desc.slice(0, 500) : ''}
+                <b>${titulo}</b><br><br>
+                ${descricao}
+                ${alertas.length > 1 ? `<br><br><i>+ ${alertas.length - 1} outro(s) alerta(s) para esta região.</i>` : ''}
             </div>`,
             confirmButtonText: 'Entendi',
             confirmButtonColor: '#051c5c'
         });
     } catch (e) {
-        alert('Erro no alerta: ' + e.message);
+        // sem alerta, segue normal
     }
 }
