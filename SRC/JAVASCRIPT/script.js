@@ -190,18 +190,69 @@ async function traduzirTexto(texto) {
         const json = await r.json();
         return json[0].map(parte => parte[0]).join('');
     } catch (e) {
-        return texto; // se a tradução falhar, mostra o original
+        return texto;
     }
 }
 
-// ===== ALERTAS DE TEMPESTADE - WeatherAPI =====
+// ===== ALERTAS INMET - só Brasil =====
+function pontoNoPoligono(lat, lon, anel) {
+    let dentro = false;
+    for (let i = 0, j = anel.length - 1; i < anel.length; j = i++) {
+        const xi = anel[i][0], yi = anel[i][1];
+        const xj = anel[j][0], yj = anel[j][1];
+        const cruza = ((yi > lat) !== (yj > lat)) &&
+            (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi);
+        if (cruza) dentro = !dentro;
+    }
+    return dentro;
+}
+
+async function buscarAlertasInmet(lat, lon) {
+    // fora do Brasil nem chama
+    if (lat < -34 || lat > 6 || lon < -74 || lon > -34) return [];
+    try {
+        const r = await fetch('https://apiprevmet3.inmet.gov.br/avisos/ativos');
+        const json = await r.json();
+        const todos = [...(json.hoje || []), ...(json.futuro || [])];
+
+        return todos.filter((a) => {
+            try {
+                const geo = JSON.parse(a.poligono);
+                const aneis = geo.type === 'MultiPolygon'
+                    ? geo.coordinates.map(p => p[0])
+                    : [geo.coordinates[0]];
+                return aneis.some(anel => pontoNoPoligono(lat, lon, anel));
+            } catch (e) {
+                return false;
+            }
+        }).map((a) => ({
+            headline: `${a.descricao} - ${a.severidade} (INMET)`,
+            desc: [
+                ...(a.riscos || []),
+                '',
+                ...(a.instrucoes || [])
+            ].join('\n'),
+            effective: a.inicio,
+            expires: a.fim
+        }));
+    } catch (e) {
+        return [];
+    }
+}
+
+// ===== ALERTAS - WeatherAPI + INMET =====
 async function buscarAlertas(lat, lon, city) {
     const key = '45451c4d14b742629b9135444261812';
     try {
-        const r = await fetch(`https://api.weatherapi.com/v1/alerts.json?key=${key}&q=${lat},${lon}&lang=pt`);
-        const json = await r.json();
-        const alertas = json.alerts?.alert || [];
+        const [weatherApi, inmet] = await Promise.all([
+            fetch(`https://api.weatherapi.com/v1/alerts.json?key=${key}&q=${lat},${lon}&lang=pt`)
+                .then(r => r.json())
+                .then(json => json.alerts?.alert || [])
+                .catch(() => []),
+            buscarAlertasInmet(lat, lon)
+        ]);
 
+        const alertas = [...inmet, ...weatherApi];
         if (alertas.length === 0) return;
 
         const a = alertas[0];
@@ -211,7 +262,7 @@ async function buscarAlertas(lat, lon, city) {
         sessionStorage.setItem(trava, '1');
 
         const titulo = await traduzirTexto(a.headline);
-                const descricao = await traduzirTexto(a.desc || '');
+        const descricao = await traduzirTexto(a.desc || '');
 
         Swal.fire({
             icon: 'warning',
