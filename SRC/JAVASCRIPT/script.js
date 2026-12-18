@@ -183,43 +183,27 @@ function mostrarLua() {
 // ===== ALERTAS DE TEMPESTADE - WeatherAPI =====
 async function buscarAlertas(lat, lon, city) {
     const key = '45451c4d14b742629b9135444261812';
-    if (!lat || !lon || key.includes('COLOCA_TUA')) return;
-
     try {
         const r = await fetch(`https://api.weatherapi.com/v1/alerts.json?key=${key}&q=${lat},${lon}`);
         const json = await r.json();
         const alertas = json.alerts?.alert || [];
+
+        alert('Teste alerta: ' + city + ' - ' + alertas.length + ' alerta(s)');
+
         if (alertas.length === 0) return;
-
         const a = alertas[0];
-
-        // não repete o mesmo popup na mesma sessão
-        const idAlerta = `${city}|${a.headline}|${a.expires}`;
-        if (sessionStorage.getItem('alertaMostrado') === idAlerta) return;
-        sessionStorage.setItem('alertaMostrado', idAlerta);
-
-        const validade = a.expires
-            ? new Date(a.expires).toLocaleString('pt-BR', {
-                day: '2-digit', month: '2-digit',
-                hour: '2-digit', minute: '2-digit'
-              })
-            : '';
 
         Swal.fire({
             icon: 'warning',
             title: '⚠️ Alerta meteorológico',
-            html: `
-                <div style="text-align:left; font-size:14px; line-height:1.5;">
-                    <b>${a.headline || a.event || 'Alerta para ' + city}</b><br><br>
-                    ${a.desc ? a.desc.slice(0, 500) + (a.desc.length > 500 ? '...' : '') : ''}
-                    ${validade ? `<br><br><b>Válido até:</b> ${validade}` : ''}
-                    ${a.areas ? `<br><b>Área:</b> ${a.areas}` : ''}
-                </div>
-            `,
+            html: `<div style="text-align:left; font-size:14px;">
+                <b>${a.headline}</b><br><br>
+                ${a.desc ? a.desc.slice(0, 500) : ''}
+            </div>`,
             confirmButtonText: 'Entendi',
             confirmButtonColor: '#051c5c'
         });
     } catch (e) {
-        // sem internet / API fora: fica quieto, não trava o app
+        alert('Erro no alerta: ' + e.message);
     }
 }
