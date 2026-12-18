@@ -305,3 +305,58 @@ async function buscarAlertas(lat, lon, city) {
         // sem alerta, segue normal
     }
 }
+
+// ===== SUGESTÕES DE CIDADE =====
+const inputCidade = document.querySelector('#city_name');
+const caixaSugestoes = document.querySelector('#sugestoes');
+let timerSugestao = null;
+
+inputCidade.addEventListener('input', () => {
+    clearTimeout(timerSugestao);
+    const texto = inputCidade.value.trim();
+
+    if (texto.length < 3) {
+        caixaSugestoes.classList.remove('show');
+        caixaSugestoes.innerHTML = '';
+        return;
+    }
+
+    // espera parar de digitar pra não chamar a API a cada letra
+    timerSugestao = setTimeout(async () => {
+        try {
+            const api = '3afeb284954c8955c926203ff7f0cc99';
+            const url = `https://api.openweathermap.org/geo/1.0/direct?q=${encodeURIComponent(texto)}&limit=5&appid=${api}`;
+            const r = await fetch(url);
+            const cidades = await r.json();
+
+            if (!cidades.length) {
+                caixaSugestoes.classList.remove('show');
+                return;
+            }
+
+            caixaSugestoes.innerHTML = '';
+            cidades.forEach((c) => {
+                const nome = c.local_names?.pt || c.name;
+                const item = document.createElement('div');
+                item.className = 'sugestao-item';
+                item.innerHTML = `📍 ${nome} <small>${c.state ? c.state + ', ' : ''}${c.country}</small>`;
+                item.addEventListener('click', async () => {
+                    inputCidade.value = nome;
+                    caixaSugestoes.classList.remove('show');
+                    await loadWeatherDataByCoords(c.lat, c.lon);
+                });
+                caixaSugestoes.appendChild(item);
+            });
+            caixaSugestoes.classList.add('show');
+        } catch (e) {
+            caixaSugestoes.classList.remove('show');
+        }
+    }, 350);
+});
+
+// fecha clicando fora
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('#search')) {
+        caixaSugestoes.classList.remove('show');
+    }
+});
