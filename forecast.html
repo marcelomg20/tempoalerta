@@ -73,6 +73,23 @@
         #container2 {
             width: 100% !important;
         }
+                /* Dia com alerta - marca-texto amarelo na data */
+        .dia-titulo.dia-com-alerta {
+            display: inline-block !important;
+            background: linear-gradient(transparent 15%, rgba(254,221,0,0.65) 15%, rgba(254,221,0,0.65) 88%, transparent 88%) !important;
+            color: #7c2d12 !important;
+            padding: 2px 10px !important;
+            border-radius: 4px !important;
+            cursor: pointer !important;
+        }
+        .dia-titulo.dia-com-alerta span {
+            animation: alerta-pulsa 1s ease-in-out infinite !important;
+            display: inline-block !important;
+        }
+        @keyframes alerta-pulsa {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.35); }
+        }
     </style>
 </head>
 <body style="background: #eff2F5;">
