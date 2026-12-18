@@ -104,15 +104,37 @@ async function traduzirTexto(texto) {
     }
 }
 
+function formatarPeriodo(alerta) {
+    const formatar = (valor) => {
+        if (!valor) return '';
+        const data = new Date(valor.replace(' ', 'T'));
+        if (isNaN(data)) return valor;
+        return data.toLocaleDateString('pt-BR', {
+            day: '2-digit',
+            month: '2-digit'
+        }) + ' às ' + data.toLocaleTimeString('pt-BR', {
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    };
+
+    const inicio = formatar(alerta.effective);
+    const fim = formatar(alerta.expires);
+    if (!inicio && !fim) return '';
+    return `Válido de ${inicio} até ${fim}`;
+}
+
 async function abrirAlerta(alerta) {
     const titulo = await traduzirTexto(alerta.headline);
     const descricao = await traduzirTexto(alerta.desc || '');
+    const periodo = formatarPeriodo(alerta);
 
     Swal.fire({
         icon: 'warning',
         title: '⚠️ Alerta meteorológico',
         html: `<div style="text-align:left; font-size:14px; max-height:320px; overflow-y:auto; padding-right:6px;">
-            <b>${titulo}</b><br><br>
+            <b>${titulo}</b><br>
+            ${periodo ? `<small>${periodo}</small><br>` : ''}<br>
             ${descricao.replace(/\n/g, '<br>')}
         </div>`,
         confirmButtonText: 'Entendi',
