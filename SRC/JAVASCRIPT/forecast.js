@@ -198,7 +198,7 @@ function displayForecast(forecastList, alertas = []) {
             simbolo.textContent = ' ⚠️';
             simbolo.title = alertasDia[0].headline;
             simbolo.style.cursor = 'pointer';
-            simbolo.addEventListener('click', () => abrirAlerta(alertasDia[0]));
+            dayTitle.addEventListener('click', () => abrirAlerta(alertasDia[0]));
             dayTitle.appendChild(simbolo);
         }
 
