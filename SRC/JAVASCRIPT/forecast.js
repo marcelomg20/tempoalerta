@@ -193,6 +193,7 @@ function displayForecast(forecastList, alertas = []) {
         // ⚠️ se tiver alerta nesse dia
         const alertasDia = alertasDoDia(alertas, dataChave(firstItemDate));
         if (alertasDia.length > 0) {
+            dayTitle.classList.add('dia-com-alerta');
             const simbolo = document.createElement('span');
             simbolo.textContent = ' ⚠️';
             simbolo.title = alertasDia[0].headline;
