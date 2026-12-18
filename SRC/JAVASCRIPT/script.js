@@ -325,7 +325,7 @@ inputCidade.addEventListener('input', () => {
     // espera parar de digitar pra não chamar a API a cada letra
     timerSugestao = setTimeout(async () => {
         try {
-            const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(texto)}&limit=20&lat=-30.0&lon=-52.5`;
+            const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(texto)}&limit=20&lat=-30.0&lon=-52.5&layer=city`;
             const r = await fetch(url);
             const json = await r.json();
 
