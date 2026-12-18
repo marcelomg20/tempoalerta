@@ -131,6 +131,7 @@ function showInfo(json) {
     if (link && json.lat != null && json.lon != null) {
         link.href = `forecast.html?lat=${json.lat}&lon=${json.lon}&city=${encodeURIComponent(json.city)}`;
     }
+    buscarAlertas(json.lat, json.lon, json.city);
 }
 
 function showCurrentDayForecast(forecastJson) {
