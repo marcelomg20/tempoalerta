@@ -327,3 +327,15 @@ body {
 .sugestao-item:last-child { border-bottom: none; }
 .sugestao-item:hover, .sugestao-item:active { background: #eff2F5; }
 .sugestao-item small { color: #64748b; }
+
+/* Símbolo de alerta do lado da cidade */
+.alerta-simbolo {
+    cursor: pointer;
+    display: inline-block;
+    margin-left: 8px;
+    animation: alerta-pulsa 1s ease-in-out infinite;
+}
+@keyframes alerta-pulsa {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.35); }
+}
