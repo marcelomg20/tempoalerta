@@ -276,35 +276,43 @@ async function buscarAlertas(lat, lon, city) {
         const alertas = [...inmet, ...weatherApi];
         if (alertas.length === 0) return;
 
-        const a = alertas[0];
+        // só o símbolo do lado da cidade, sem popup automático
+        const titulo = document.querySelector('#title');
+        if (!titulo || titulo.querySelector('.alerta-simbolo')) return;
 
-        const trava = 'alerta_' + city + '_' + a.headline;
-        if (sessionStorage.getItem(trava)) return;
-        sessionStorage.setItem(trava, '1');
-
-        const titulo = await traduzirTexto(a.headline);
-        const descricao = await traduzirTexto(a.desc || '');
-        const periodo = formatarPeriodo(a);
-
-        Swal.fire({
-            icon: 'warning',
-            title: '⚠️ Alerta meteorológico',
-            html: `<div id="alerta-texto" style="text-align:left; font-size:14px; max-height:320px; overflow-y:auto; padding-right:6px;">
-                <b>${titulo}</b><br>
-                ${periodo ? `<small>${periodo}</small><br>` : ''}<br>
-                ${descricao.replace(/\n/g, '<br>')}
-                ${alertas.length > 1 ? `<br><br><i>+ ${alertas.length - 1} outro(s) alerta(s) para esta região.</i>` : ''}
-            </div>`,
-            confirmButtonText: 'Entendi',
-            confirmButtonColor: '#051c5c',
-            didOpen: () => {
-                const el = document.querySelector('#alerta-texto');
-                if (el) el.scrollTop = 0;
-            }
-        });
+        const simbolo = document.createElement('span');
+        simbolo.className = 'alerta-simbolo';
+        simbolo.textContent = '⚠';
+        simbolo.title = alertas[0].headline;
+        simbolo.addEventListener('click', () => abrirAlerta(alertas));
+        titulo.appendChild(simbolo);
     } catch (e) {
         // sem alerta, segue normal
     }
+}
+
+async function abrirAlerta(alertas) {
+    const a = alertas[0];
+    const titulo = await traduzirTexto(a.headline);
+    const descricao = await traduzirTexto(a.desc || '');
+    const periodo = formatarPeriodo(a);
+
+    Swal.fire({
+        icon: 'warning',
+        title: '⚠ Alerta meteorológico',
+        html: `<div id="alerta-texto" style="text-align:left; font-size:14px; max-height:320px; overflow-y:auto; padding-right:6px;">
+            <b>${titulo}</b><br>
+            ${periodo ? `<small>${periodo}</small><br>` : ''}<br>
+            ${descricao.replace(/\n/g, '<br>')}
+            ${alertas.length > 1 ? `<br><br><i>+ ${alertas.length - 1} outro(s) alerta(s) para esta região.</i>` : ''}
+        </div>`,
+        confirmButtonText: 'Entendi',
+        confirmButtonColor: '#051c5c',
+        didOpen: () => {
+            const el = document.querySelector('#alerta-texto');
+            if (el) el.scrollTop = 0;
+        }
+    });
 }
 
 // ===== SUGESTÕES DE CIDADE =====
