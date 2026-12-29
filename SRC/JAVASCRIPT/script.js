@@ -399,9 +399,9 @@ document.addEventListener('click', (e) => {
 // ===== ÍNDICE UV - WeatherAPI =====
 function classificarUV(uv) {
     if (uv < 3) return { texto: 'baixo', cor: '#2e7d32' };
-    if (uv < 6) return { texto: 'moderado', cor: '#b8860b' };
+    if (uv < 6) return { texto: 'médio', cor: '#b8860b' };
     if (uv < 8) return { texto: 'alto', cor: '#e65100' };
-    if (uv < 11) return { texto: 'muito alto', cor: '#c62828' };
+    if (uv < 11) return { texto: 'alto', cor: '#c62828' };
     return { texto: 'extremo', cor: '#6a1b9a' };
 }
 
