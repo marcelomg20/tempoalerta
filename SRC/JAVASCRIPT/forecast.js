@@ -247,7 +247,7 @@ function displayForecast(forecastList, alertas = [], uvPorHora = {}) {
             const uvEl = document.createElement('span');
             uvEl.className = 'uv-max';
             uvEl.style.color = classificarUV(uvMax).cor;
-            uvEl.textContent = ` · ☀️ UV máx ${String(uvMax).replace('.', ',')}`;
+            uvEl.textContent = ` · ☀️ UV ${String(uvMax).replace('.', ',')}`;
             dayTitle.appendChild(uvEl);
         }
 
