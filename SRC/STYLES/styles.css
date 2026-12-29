@@ -340,3 +340,8 @@ body {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.35); }
 }
+#uv {
+    font-size: 15px;
+    font-weight: 600;
+    color: #051c5c;
+}
