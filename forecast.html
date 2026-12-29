@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="SRC/STYLES/styles.css?v=53">
+    <link rel="stylesheet" href="SRC/STYLES/styles.css?v=54">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <title>Próximos dias</title>
     <style>
@@ -109,6 +109,15 @@
             font-size: 0.85em !important;
         }
                 .uv-max {
+            font-size: 0.85em !important;
+        }
+                /* Data menor pra caber chuva + UV + alerta na mesma linha */
+        .dia-titulo {
+            font-size: clamp(13px, 3.8vw, 16px) !important;
+            letter-spacing: -0.2px !important;
+            white-space: nowrap !important;
+        }
+        .total-chuva, .uv-max {
             font-size: 0.85em !important;
         }
     </style>
