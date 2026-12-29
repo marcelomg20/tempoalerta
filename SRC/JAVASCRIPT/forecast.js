@@ -247,4 +247,54 @@ function displayForecast(forecastList, alertas = [], uvPorHora = {}) {
             const uvEl = document.createElement('span');
             uvEl.className = 'uv-max';
             uvEl.style.color = classificarUV(uvMax).cor;
-            uvEl.textContent = ` · ☀️ UV máx ${String(uvMax).replace('.',
+            uvEl.textContent = ` · ☀️ UV máx ${String(uvMax).replace('.', ',')}`;
+            dayTitle.appendChild(uvEl);
+        }
+
+        // ⚠ se tiver alerta nesse dia
+        const alertasDia = alertasDoDia(alertas, dataChave(firstItemDate));
+        if (alertasDia.length > 0) {
+            dayTitle.classList.add('dia-com-alerta');
+            const simbolo = document.createElement('span');
+            simbolo.className = 'alerta-simbolo';
+            simbolo.textContent = ' ⚠';
+            simbolo.title = alertasDia[0].headline;
+            simbolo.style.cursor = 'pointer';
+            dayTitle.addEventListener('click', () => abrirAlerta(alertasDia[0]));
+            dayTitle.appendChild(simbolo);
+        }
+
+        dayContainer.appendChild(dayTitle);
+
+        const itemsContainer = document.createElement('div');
+        itemsContainer.classList.add('horarios-linha');
+
+        daysForecast[day].forEach((item) => {
+            const time = new Date(item.dt * 1000).toLocaleTimeString('pt-BR', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            // 💧 mm do bloco de 3h + chance de chuva
+            const mm = item.rain?.['3h'] || 0;
+            const chance = Math.round((item.pop || 0) * 100);
+            const chuvaHtml = (mm > 0 || chance >= 20)
+                ? `<div class="chuva-info">💧 ${mm.toFixed(1).replace('.', ',')} mm<br><small>${chance}% de chance</small></div>`
+                : `<div class="chuva-info">&nbsp;<br>&nbsp;</div>`;
+
+            const forecastItem = document.createElement('div');
+            forecastItem.classList.add('horario-item');
+            forecastItem.innerHTML = `
+                <div style="font-weight:bold">${time}</div>
+                <img src="https://openweathermap.org/img/wn/${item.weather[0].icon}.png" alt="${item.weather[0].description}">
+                <div style="font-weight:bold">${item.main.temp.toFixed(1)}°C</div>
+                <div style="font-size:11px">${item.weather[0].description}</div>
+                ${chuvaHtml}
+            `;
+            itemsContainer.appendChild(forecastItem);
+        });
+
+        dayContainer.appendChild(itemsContainer);
+        forecastContainer.appendChild(dayContainer);
+    });
+}
