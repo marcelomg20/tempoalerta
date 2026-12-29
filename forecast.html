@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="SRC/STYLES/styles.css?v=48">
+    <link rel="stylesheet" href="SRC/STYLES/styles.css?v=49">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <title>Próximos dias</title>
     <style>
@@ -73,16 +73,15 @@
         #container2 {
             width: 100% !important;
         }
-                /* Dia com alerta - marca-texto amarelo na data */
+        /* Dia com alerta - só o símbolo anima */
         .dia-titulo.dia-com-alerta {
             display: inline-block !important;
-            background: linear-gradient(transparent 15%, rgba(254,221,0,0.65) 15%, rgba(254,221,0,0.65) 88%, transparent 88%) !important;
-            color: #7c2d12 !important;
+            background: none !important;
+            color: #051c5c !important;
             padding: 2px 10px !important;
-            border-radius: 4px !important;
             cursor: pointer !important;
         }
-        .dia-titulo.dia-com-alerta span {
+        .dia-titulo .alerta-simbolo {
             animation: alerta-pulsa 1s ease-in-out infinite !important;
             display: inline-block !important;
         }
@@ -112,6 +111,6 @@
         <div id="forecast"></div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="SRC/JAVASCRIPT/forecast.js?v=19"></script>
+    <script src="SRC/JAVASCRIPT/forecast.js?v=20"></script>
 </body>
 </html>
