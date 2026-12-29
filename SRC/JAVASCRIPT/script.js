@@ -133,6 +133,7 @@ function showInfo(json) {
         link.href = `forecast.html?lat=${json.lat}&lon=${json.lon}&city=${encodeURIComponent(json.city)}`;
     }
     buscarAlertas(json.lat, json.lon, json.city);
+        buscarUV(json.lat, json.lon);
 }
 
 function showCurrentDayForecast(forecastJson) {
@@ -394,3 +395,36 @@ document.addEventListener('click', (e) => {
         caixaSugestoes.classList.remove('show');
     }
 });
+
+// ===== ÍNDICE UV - WeatherAPI =====
+function classificarUV(uv) {
+    if (uv < 3) return { texto: 'baixo', cor: '#2e7d32' };
+    if (uv < 6) return { texto: 'moderado', cor: '#b8860b' };
+    if (uv < 8) return { texto: 'alto', cor: '#e65100' };
+    if (uv < 11) return { texto: 'muito alto', cor: '#c62828' };
+    return { texto: 'extremo', cor: '#6a1b9a' };
+}
+
+async function buscarUV(lat, lon) {
+    const el = document.querySelector('#uv');
+    if (!el || lat == null || lon == null) return;
+
+    const key = '45451c4d14b742629b9135444261812';
+    try {
+        const r = await fetch(`https://api.weatherapi.com/v1/forecast.json?key=${key}&q=${lat},${lon}&days=1&aqi=no&alerts=no`);
+        const json = await r.json();
+
+        const uvAgora = json.current?.uv ?? 0;
+        const uvMaxHoje = json.forecast?.forecastday?.[0]?.day?.uv ?? 0;
+
+        // de dia mostra o do momento, à noite mostra o máximo do dia
+        const noite = uvAgora <= 0;
+        const uv = noite ? uvMaxHoje : uvAgora;
+        const nivel = classificarUV(uv);
+
+        el.textContent = `${noite ? 'máx hoje ' : ''}${uv} (${nivel.texto})`;
+        el.style.color = nivel.cor;
+    } catch (e) {
+        el.textContent = '--';
+    }
+}
