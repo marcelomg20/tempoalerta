@@ -211,6 +211,7 @@ function displayForecast(forecastList, alertas = []) {
         if (alertasDia.length > 0) {
             dayTitle.classList.add('dia-com-alerta');
             const simbolo = document.createElement('span');
+            simbolo.className = 'alerta-simbolo';
             simbolo.textContent = ' ⚠';
             simbolo.title = alertasDia[0].headline;
             simbolo.style.cursor = 'pointer';
