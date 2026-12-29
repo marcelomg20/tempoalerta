@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="SRC/STYLES/styles.css?v=50">
+    <link rel="stylesheet" href="SRC/STYLES/styles.css?v=51">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <title>Próximos dias</title>
     <style>
@@ -90,13 +90,19 @@
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.35); }
         }
-                .chuva-info {
+                       .chuva-info {
             color: #1565c0 !important;
             font-size: 13px !important;
             font-weight: 600 !important;
+            line-height: 1.25 !important;
             margin-top: 2px !important;
-            min-height: 18px !important;
+            min-height: 34px !important;
             white-space: nowrap !important;
+        }
+        .chuva-info small {
+            font-size: 11px !important;
+            font-weight: 400 !important;
+            color: #5b7a99 !important;
         }
         .total-chuva {
             color: #1565c0 !important;
@@ -112,6 +118,6 @@
         <div id="forecast"></div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="SRC/JAVASCRIPT/forecast.js?v=20"></script>
+    <script src="SRC/JAVASCRIPT/forecast.js?v=21"></script>
 </body>
 </html>
