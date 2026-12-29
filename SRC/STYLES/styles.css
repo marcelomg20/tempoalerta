@@ -345,3 +345,10 @@ body {
     font-weight: 600;
     color: #051c5c;
 }
+#uv-info {
+    font-size: 15px;
+    font-weight: 600;
+    color: #051c5c;
+    margin-top: 4px;
+    white-space: nowrap;
+}
