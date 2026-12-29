@@ -234,8 +234,8 @@ function displayForecast(forecastList, alertas = []) {
             const mm = item.rain?.['3h'] || 0;
             const chance = Math.round((item.pop || 0) * 100);
             const chuvaHtml = (mm > 0 || chance >= 20)
-                ? `<div class="chuva-info">💧 ${mm.toFixed(1).replace('.', ',')} mm · ${chance}%</div>`
-                : `<div class="chuva-info">&nbsp;</div>`;
+                ? `<div class="chuva-info">💧 ${mm.toFixed(1).replace('.', ',')} mm<br><small>${chance}% de chance</small></div>`
+                : `<div class="chuva-info">&nbsp;<br>&nbsp;</div>`;
 
             const forecastItem = document.createElement('div');
             forecastItem.classList.add('horario-item');
