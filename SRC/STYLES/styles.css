@@ -333,6 +333,7 @@ body {
     cursor: pointer;
     display: inline-block;
     margin-left: 8px;
+    color: #f59e0b;
     animation: alerta-pulsa 1s ease-in-out infinite;
 }
 @keyframes alerta-pulsa {
