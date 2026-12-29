@@ -26,9 +26,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const alertLat = lat || json.city.coord.lat;
         const alertLon = lon || json.city.coord.lon;
-        const alertas = await buscarAlertasForecast(alertLat, alertLon);
+        const [alertas, uvPorHora] = await Promise.all([
+            buscarAlertasForecast(alertLat, alertLon),
+            buscarUVForecast(alertLat, alertLon)
+        ]);
 
-        displayForecast(json.list, alertas);
+        displayForecast(json.list, alertas, uvPorHora);
     } else {
         document.querySelector('#forecast').innerHTML = `<p>Não foi possível carregar os dados para ${cityName}.</p>`;
     }
@@ -90,6 +93,31 @@ async function buscarAlertasForecast(lat, lon) {
         buscarAlertasInmet(lat, lon)
     ]);
     return [...inmet, ...weatherApi];
+}
+
+// ===== ÍNDICE UV por hora - Open-Meteo, sem chave =====
+async function buscarUVForecast(lat, lon) {
+    try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=uv_index&timezone=auto&forecast_days=7`;
+        const r = await fetch(url);
+        const json = await r.json();
+
+        const mapa = {};
+        (json.hourly?.time || []).forEach((hora, i) => {
+            mapa[hora.slice(0, 13)] = json.hourly.uv_index[i] ?? 0;
+        });
+        return mapa;
+    } catch (e) {
+        return {};
+    }
+}
+
+function classificarUV(uv) {
+    if (uv < 3) return { texto: 'baixo', cor: '#2e7d32' };
+    if (uv < 6) return { texto: 'moderado', cor: '#b8860b' };
+    if (uv < 8) return { texto: 'alto', cor: '#e65100' };
+    if (uv < 11) return { texto: 'muito alto', cor: '#c62828' };
+    return { texto: 'extremo', cor: '#6a1b9a' };
 }
 
 async function traduzirTexto(texto) {
@@ -157,7 +185,7 @@ function alertasDoDia(alertas, chave) {
     });
 }
 
-function displayForecast(forecastList, alertas = []) {
+function displayForecast(forecastList, alertas = [], uvPorHora = {}) {
     const forecastContainer = document.querySelector('#forecast');
     forecastContainer.innerHTML = '';
 
@@ -168,6 +196,13 @@ function displayForecast(forecastList, alertas = []) {
     forecastList.forEach((item) => {
         const chave = dataChave(new Date(item.dt * 1000));
         totalMmPorDia[chave] = (totalMmPorDia[chave] || 0) + (item.rain?.['3h'] || 0);
+    });
+
+    // ☀️ UV máximo por dia
+    const uvMaxPorDia = {};
+    Object.entries(uvPorHora).forEach(([chaveHora, uv]) => {
+        const chaveDia = chaveHora.slice(0, 10);
+        uvMaxPorDia[chaveDia] = Math.max(uvMaxPorDia[chaveDia] || 0, uv);
     });
 
     forecastList.forEach((item) => {
@@ -206,50 +241,10 @@ function displayForecast(forecastList, alertas = []) {
             dayTitle.appendChild(total);
         }
 
-        // ⚠ se tiver alerta nesse dia
-        const alertasDia = alertasDoDia(alertas, dataChave(firstItemDate));
-        if (alertasDia.length > 0) {
-            dayTitle.classList.add('dia-com-alerta');
-            const simbolo = document.createElement('span');
-            simbolo.className = 'alerta-simbolo';
-            simbolo.textContent = ' ⚠';
-            simbolo.title = alertasDia[0].headline;
-            simbolo.style.cursor = 'pointer';
-            dayTitle.addEventListener('click', () => abrirAlerta(alertasDia[0]));
-            dayTitle.appendChild(simbolo);
-        }
-
-        dayContainer.appendChild(dayTitle);
-
-        const itemsContainer = document.createElement('div');
-        itemsContainer.classList.add('horarios-linha');
-
-        daysForecast[day].forEach((item) => {
-            const time = new Date(item.dt * 1000).toLocaleTimeString('pt-BR', {
-                hour: '2-digit',
-                minute: '2-digit'
-            });
-
-            // 💧 mm do bloco de 3h + chance de chuva
-            const mm = item.rain?.['3h'] || 0;
-            const chance = Math.round((item.pop || 0) * 100);
-            const chuvaHtml = (mm > 0 || chance >= 20)
-                ? `<div class="chuva-info">💧 ${mm.toFixed(1).replace('.', ',')} mm<br><small>${chance}% de chance</small></div>`
-                : `<div class="chuva-info">&nbsp;<br>&nbsp;</div>`;
-
-            const forecastItem = document.createElement('div');
-            forecastItem.classList.add('horario-item');
-            forecastItem.innerHTML = `
-                <div style="font-weight:bold">${time}</div>
-                <img src="https://openweathermap.org/img/wn/${item.weather[0].icon}.png" alt="${item.weather[0].description}">
-                <div style="font-weight:bold">${item.main.temp.toFixed(1)}°C</div>
-                <div style="font-size:11px">${item.weather[0].description}</div>
-                ${chuvaHtml}
-            `;
-            itemsContainer.appendChild(forecastItem);
-        });
-
-        dayContainer.appendChild(itemsContainer);
-        forecastContainer.appendChild(dayContainer);
-    });
-}
+        // ☀️ UV máximo do dia
+        const uvMax = uvMaxPorDia[dataChave(firstItemDate)] || 0;
+        if (uvMax > 0) {
+            const uvEl = document.createElement('span');
+            uvEl.className = 'uv-max';
+            uvEl.style.color = classificarUV(uvMax).cor;
+            uvEl.textContent = ` · ☀️ UV máx ${String(uvMax).replace('.',
