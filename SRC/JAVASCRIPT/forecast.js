@@ -131,7 +131,7 @@ async function abrirAlerta(alerta) {
 
     Swal.fire({
         icon: 'warning',
-        title: '⚠️ Alerta meteorológico',
+        title: '⚠ Alerta meteorológico',
         html: `<div style="text-align:left; font-size:14px; max-height:320px; overflow-y:auto; padding-right:6px;">
             <b>${titulo}</b><br>
             ${periodo ? `<small>${periodo}</small><br>` : ''}<br>
@@ -162,7 +162,14 @@ function displayForecast(forecastList, alertas = []) {
     forecastContainer.innerHTML = '';
 
     const daysForecast = {};
-    
+
+    // total de mm por dia - soma TODOS os blocos de 3h, inclusive 00h e 03h que não aparecem nos cards
+    const totalMmPorDia = {};
+    forecastList.forEach((item) => {
+        const chave = dataChave(new Date(item.dt * 1000));
+        totalMmPorDia[chave] = (totalMmPorDia[chave] || 0) + (item.rain?.['3h'] || 0);
+    });
+
     forecastList.forEach((item) => {
         const date = new Date(item.dt * 1000);
         const day = date.toLocaleDateString('pt-BR', { weekday: 'long' });
@@ -190,12 +197,21 @@ function displayForecast(forecastList, alertas = []) {
         dayTitle.classList.add('dia-titulo');
         dayTitle.textContent = `${day.toUpperCase()} - ${formattedDate}`;
 
-        // ⚠️ se tiver alerta nesse dia
+        // 💧 total de chuva previsto no dia
+        const totalMm = totalMmPorDia[dataChave(firstItemDate)] || 0;
+        if (totalMm > 0) {
+            const total = document.createElement('span');
+            total.className = 'total-chuva';
+            total.textContent = ` · 💧 ${totalMm.toFixed(1).replace('.', ',')} mm`;
+            dayTitle.appendChild(total);
+        }
+
+        // ⚠ se tiver alerta nesse dia
         const alertasDia = alertasDoDia(alertas, dataChave(firstItemDate));
         if (alertasDia.length > 0) {
             dayTitle.classList.add('dia-com-alerta');
             const simbolo = document.createElement('span');
-            simbolo.textContent = ' ⚠️';
+            simbolo.textContent = ' ⚠';
             simbolo.title = alertasDia[0].headline;
             simbolo.style.cursor = 'pointer';
             dayTitle.addEventListener('click', () => abrirAlerta(alertasDia[0]));
@@ -213,6 +229,13 @@ function displayForecast(forecastList, alertas = []) {
                 minute: '2-digit'
             });
 
+            // 💧 mm do bloco de 3h + chance de chuva
+            const mm = item.rain?.['3h'] || 0;
+            const chance = Math.round((item.pop || 0) * 100);
+            const chuvaHtml = (mm > 0 || chance >= 20)
+                ? `<div class="chuva-info">💧 ${mm.toFixed(1).replace('.', ',')} mm · ${chance}%</div>`
+                : `<div class="chuva-info">&nbsp;</div>`;
+
             const forecastItem = document.createElement('div');
             forecastItem.classList.add('horario-item');
             forecastItem.innerHTML = `
@@ -220,6 +243,7 @@ function displayForecast(forecastList, alertas = []) {
                 <img src="https://openweathermap.org/img/wn/${item.weather[0].icon}.png" alt="${item.weather[0].description}">
                 <div style="font-weight:bold">${item.main.temp.toFixed(1)}°C</div>
                 <div style="font-size:11px">${item.weather[0].description}</div>
+                ${chuvaHtml}
             `;
             itemsContainer.appendChild(forecastItem);
         });
