@@ -423,3 +423,26 @@ async function buscarUV(lat, lon) {
         el.textContent = '--';
     }
 }
+// ===== BOTÃO INSTALAR APP (PWA) =====
+let promptInstalar = null;
+const btnInstalar = document.querySelector('#btn-instalar');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    promptInstalar = e;
+    if (btnInstalar) btnInstalar.style.display = 'block';
+});
+
+btnInstalar?.addEventListener('click', async () => {
+    if (!promptInstalar) return;
+    promptInstalar.prompt();
+    const escolha = await promptInstalar.userChoice;
+    if (escolha.outcome === 'accepted') {
+        btnInstalar.style.display = 'none';
+    }
+    promptInstalar = null;
+});
+
+window.addEventListener('appinstalled', () => {
+    if (btnInstalar) btnInstalar.style.display = 'none';
+});
