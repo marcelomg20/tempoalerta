@@ -411,18 +411,13 @@ async function buscarUV(lat, lon) {
 
     const key = '45451c4d14b742629b9135444261812';
     try {
-        const r = await fetch(`https://api.weatherapi.com/v1/forecast.json?key=${key}&q=${lat},${lon}&days=1&aqi=no&alerts=no`);
+        const r = await fetch(`https://api.weatherapi.com/v1/current.json?key=${key}&q=${lat},${lon}`);
         const json = await r.json();
 
-        const uvAgora = json.current?.uv ?? 0;
-        const uvMaxHoje = json.forecast?.forecastday?.[0]?.day?.uv ?? 0;
-
-        // de dia mostra o do momento, à noite mostra o máximo do dia
-        const noite = uvAgora <= 0;
-        const uv = noite ? uvMaxHoje : uvAgora;
+        const uv = json.current?.uv ?? 0;
         const nivel = classificarUV(uv);
 
-        el.textContent = `${noite ? 'máx hoje ' : ''}${uv} (${nivel.texto})`;
+        el.textContent = `${String(uv).replace('.', ',')} (${nivel.texto})`;
         el.style.color = nivel.cor;
     } catch (e) {
         el.textContent = '--';
